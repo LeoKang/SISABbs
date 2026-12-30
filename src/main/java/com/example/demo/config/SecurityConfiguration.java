@@ -1,8 +1,8 @@
 package com.example.demo.config;
 
+import com.example.demo.model.MemberUser;
 import com.example.demo.model.Authority;
 import com.example.demo.model.Member;
-import com.example.demo.model.MemberUser;
 import com.example.demo.repository.AuthorityRepository;
 import com.example.demo.repository.MemberRepository;
 import org.springframework.context.annotation.Bean;
