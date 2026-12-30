@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 public class MemberService {
     private final MemberRepository memberRepository;
     private final ArticleRepository articleRepository;
-//    private final PasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
 
     public MemberDto findById(Long id) {
         return memberRepository.findById(id).map(this::mapToMemberDto).orElseThrow();
