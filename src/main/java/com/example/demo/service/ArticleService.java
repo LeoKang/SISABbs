@@ -5,6 +5,8 @@ import com.example.demo.model.Article;
 import com.example.demo.repository.ArticleRepository;
 import com.example.demo.repository.MemberRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,6 +16,10 @@ import java.util.List;
 public class ArticleService {
     private final MemberRepository memberRepository;
     private final ArticleRepository articleRepository;
+
+    public Page<ArticleDto> findAll(Pageable pageable) {
+        return articleRepository.findAll(pageable).map(this::mapToArticleDto);
+    }
 
     public List<ArticleDto> findAll() {
         return articleRepository.findAll().stream().map(this::mapToArticleDto).toList();
