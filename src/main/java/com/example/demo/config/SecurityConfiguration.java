@@ -24,7 +24,8 @@ public class SecurityConfiguration {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(withDefaults())
+        http
+                .csrf(withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/", "/article/list", "/article/content").permitAll()
                         .requestMatchers("/member/**").hasAuthority("ROLE_ADMIN")

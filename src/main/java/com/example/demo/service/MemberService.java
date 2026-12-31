@@ -19,7 +19,7 @@ public class MemberService {
     private final PasswordEncoder passwordEncoder;
 
     public MemberDto create(MemberForm memberForm) {
-        Member member =  Member.builder()
+        Member member = Member.builder()
                 .name(memberForm.getName())
                 .password(passwordEncoder.encode(memberForm.getPassword()))
                 .email(memberForm.getEmail()).build();
@@ -33,6 +33,17 @@ public class MemberService {
 
     public MemberDto findById(Long id) {
         return memberRepository.findById(id).map(this::mapToMemberDto).orElseThrow();
+    }
+
+    public boolean checkPassword(Long id, String password) {
+        Member member = memberRepository.findById(id).orElseThrow();
+        return passwordEncoder.matches(password, member.getPassword());
+    }
+
+    public void updatePassword(Long id, String password) {
+        Member member = memberRepository.findById(id).orElseThrow();
+        member.setPassword(passwordEncoder.encode(password));
+        memberRepository.save(member);
     }
 
     private MemberDto mapToMemberDto(Member member) {
