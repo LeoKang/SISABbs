@@ -25,3 +25,5 @@ CREATE TABLE IF NOT EXISTS article (
     member_id INTEGER,
     FOREIGN KEY(member_id) REFERENCES member(id)
 );
+
+
